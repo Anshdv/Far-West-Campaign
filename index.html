@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Backbone of the West: Homesteaders &amp; Farmers</title>
+  <meta name="description" content="Group 3 museum pitch: why homesteaders and farmers should lead the Museum of the Far West.">
+  <meta name="theme-color" content="#2C221E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #F4EFE6;
+      --parchment-deep: #E6DDD0;
+      --soil: #2C221E;
+      --soil-raised: #3A2E28;
+      --ink: #2C221E;
+      --ink-soft: #4A3C34;
+      --wheat: #D4A359;
+      --wheat-deep: #B8863A;
+      --line: rgba(44, 34, 30, 0.18);
+      --serif: "Libre Baskerville", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      --sans: "Libre Franklin", "Avenir Next", "Segoe UI", sans-serif;
+      --nav-h: 4.25rem;
+      --measure: 68ch;
+      --shadow: 0 16px 36px rgba(44, 34, 30, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--soil) var(--parchment);
+    }
+
+    body {
+      margin: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--wheat);
+      color: var(--soil);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--wheat);
+      outline-offset: 3px;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    a { color: inherit; }
+
+    h1, h2, h3, p { text-wrap: pretty; }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--wheat);
+      color: var(--soil);
+      padding: 0.6rem 0.9rem;
+      z-index: 20;
+      font-weight: 700;
+    }
+
+    .skip:focus { top: 0.75rem; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0 1.5rem;
+      background: var(--soil);
+      color: var(--parchment);
+      box-shadow: 0 8px 20px rgba(44, 34, 30, 0.22);
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.2;
+      text-decoration: none;
+      flex: none;
+    }
+
+    .nav-brand span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--wheat);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.15rem;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="true"] {
+      border-bottom-color: var(--wheat);
+      color: var(--wheat);
+    }
+
+    .progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--wheat);
+    }
+
+    .hero {
+      min-height: calc(100svh - var(--nav-h));
+      background: var(--soil);
+      color: var(--parchment);
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .hero-grid {
+      flex: 1;
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      padding: clamp(2rem, 6vh, 4.5rem) 0 clamp(1.5rem, 4vh, 3rem);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 6.4vw, 5.4rem);
+      color: var(--parchment);
+      max-width: 11ch;
+    }
+
+    .lede {
+      margin-top: 1.25rem;
+      max-width: 34ch;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--parchment);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.75rem;
+      background: var(--wheat);
+      color: var(--soil);
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border: 0;
+      padding: 0.9rem 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn:hover { background: var(--wheat-deep); }
+
+    .deed {
+      background: var(--parchment);
+      color: var(--ink);
+      padding: 1.5rem 1.4rem 1.35rem;
+      box-shadow: var(--shadow);
+      transform: rotate(1.6deg);
+      animation: stamp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .deed h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .deed .filed {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .deed dl {
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .deed dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .deed dd {
+      margin: 0.1rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .horizon {
+      height: 76px;
+      margin-top: 1rem;
+      color: var(--wheat);
+    }
+
+    .horizon svg { width: 100%; height: 76px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+    }
+
+    section {
+      scroll-margin-top: calc(var(--nav-h) + 0.75rem);
+      padding: clamp(4rem, 9vw, 6.5rem) 1.25rem;
+    }
+
+    .section-head {
+      max-width: var(--measure);
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head p,
+    .prose {
+      max-width: var(--measure);
+      color: var(--ink-soft);
+      font-size: 1.125rem;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .plot {
+      position: sticky;
+      top: calc(var(--nav-h) + 1.5rem);
+      background: var(--parchment-deep);
+      padding: 1.25rem;
+    }
+
+    .plot svg { width: 100%; height: auto; }
+
+    .plot figcaption {
+      margin-top: 0.9rem;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .beats { display: grid; gap: 2.25rem; }
+
+    .beats article h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .beats article p + p { margin-top: 0.75rem; }
+
+    .hardships { display: grid; }
+
+    .hardship {
+      border-top: 1px solid var(--line);
+    }
+
+    .hardship:last-of-type { border-bottom: 1px solid var(--line); }
+
+    .hardship summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 0;
+    }
+
+    .hardship summary::-webkit-details-marker { display: none; }
+
+    .hardship summary:hover h3 { text-decoration: underline; text-decoration-color: var(--wheat-deep); text-underline-offset: 0.18em; }
+
+    .hardship[open] summary {
+      background: linear-gradient(var(--parchment), var(--parchment-deep));
+    }
+
+    .hardship summary svg {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      color: var(--soil);
+    }
+
+    .hardship h3 {
+      font-size: clamp(1.45rem, 2vw, 1.9rem);
+      flex: 1;
+    }
+
+    .plus {
+      width: 22px;
+      height: 22px;
+      flex: none;
+      position: relative;
+    }
+
+    .plus::before,
+    .plus::after {
+      content: "";
+      position: absolute;
+      background: var(--soil);
+      left: 50%;
+      top: 50%;
+    }
+
+    .plus::before { width: 16px; height: 2px; transform: translate(-50%, -50%); }
+    .plus::after { width: 2px; height: 16px; transform: translate(-50%, -50%); }
+    .hardship[open] .plus::after { opacity: 0; }
+
+    .hardship-body {
+      padding: 0.2rem 1rem 1.5rem 2.6rem;
+      max-width: 72ch;
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+    }
+
+    .hardship[open] .hardship-body {
+      animation: open-note 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+      gap: 1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .record article {
+      padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .record h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .record .intro {
+      margin-bottom: 1.75rem;
+      max-width: 42ch;
+    }
+
+    .record-win {
+      background: var(--parchment);
+      color: var(--ink);
+    }
+
+    .record-win .intro { color: var(--ink-soft); }
+
+    .record-loss {
+      background: var(--soil);
+      color: var(--parchment);
+    }
+
+    .record-loss .intro { color: var(--parchment); }
+
+    .ledger { margin: 0; display: grid; gap: 1.35rem; }
+
+    .ledger div { display: grid; gap: 0.25rem; }
+
+    .ledger dt {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .ledger dd {
+      margin: 0;
+      max-width: 48ch;
+    }
+
+    .record-win dd { color: var(--ink-soft); }
+
+    .case { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+
+    .case:nth-child(odd) { background: var(--parchment); }
+    .case:nth-child(even) {
+      background: var(--soil);
+      color: var(--parchment);
+    }
+
+    .case-grid {
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .case h3 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+    }
+
+    .case p {
+      font-size: 1.15rem;
+      max-width: 58ch;
+    }
+
+    .case:nth-child(odd) p { color: var(--ink-soft); }
+    .case:nth-child(even) p { color: var(--parchment); }
+
+    .case p + p { margin-top: 0.9rem; }
+
+    #hardships {
+      background: var(--parchment-deep);
+      padding: 4.5rem 1.5rem;
+    }
+
+    #pitch { padding: 1rem; }
+
+    .pitch-intro {
+      padding: clamp(4rem, 8vw, 6rem) 0 1rem;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .question h3 {
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      line-height: 1.35;
+      max-width: 40ch;
+      margin-bottom: 1rem;
+    }
+
+    .choices {
+      display: grid;
+      gap: 0.65rem;
+      max-width: 720px;
+    }
+
+    .choices button,
+    .again {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      text-align: left;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--soil);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .choices button:hover:not(:disabled) { background: var(--parchment-deep); }
+
+    .choices button:disabled { cursor: default; }
+
+    .choices button.is-correct {
+      background: var(--soil);
+      color: var(--parchment);
+      border-color: var(--soil);
+    }
+
+    .choices button.is-wrong {
+      background: var(--parchment-deep);
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    .mark {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      flex: none;
+    }
+
+    .explain {
+      margin-top: 0.9rem;
+      max-width: 68ch;
+      padding: 0.95rem 1rem;
+      background: var(--parchment-deep);
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .explain[data-state="wrong"] { background: #efe2c8; }
+    .explain[data-state="right"] { background: var(--soil); color: var(--parchment); }
+
+    .again {
+      margin-top: 0.75rem;
+      width: auto;
+      font-weight: 700;
+      background: var(--wheat);
+      border-color: var(--wheat);
+    }
+
+    .again:hover { background: var(--wheat-deep); }
+
+    footer {
+      background: var(--soil);
+      color: var(--parchment);
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    footer p {
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    @keyframes stamp {
+      from { opacity: 0; transform: rotate(-4deg) translateY(-18px); }
+      to { opacity: 1; transform: rotate(1.6deg) translateY(0); }
+    }
+
+    @keyframes open-note {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .story,
+      .record,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plot { position: static; max-width: 360px; }
+
+      .hero h1 { max-width: 14ch; }
+
+      .deed { transform: none; animation: none; }
+
+      .hardship-body { padding-left: 0.2rem; }
+
+      .nav { height: auto; min-height: var(--nav-h); padding: 0.7rem 1rem 0.85rem; align-items: flex-start; flex-direction: column; gap: 0.45rem; }
+      .nav-links { width: 100%; }
+
+      .hero { min-height: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .deed { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#history">Skip to the history</a>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top">Homesteaders
+      <span>Group 3, Museum of the Far West</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#history">Our history</a></li>
+      <li><a href="#hardships">Hardships</a></li>
+      <li><a href="#record">The record</a></li>
+      <li><a href="#pitch">Why we lead</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title">The Backbone of the West:<br>Homesteaders &amp; Farmers</h1>
+          <p class="lede">Gold runs out. Cattle move on. Farmers build forever.</p>
+          <a class="btn" href="#history">Start Presentation</a>
+        </div>
+        <aside class="deed" aria-label="Homestead entry">
+          <h2>Homestead entry</h2>
+          <p class="filed">Land Office, under the Act of May 20, 1862</p>
+          <dl>
+            <div>
+              <dt>Claim</dt>
+              <dd>160 acres, one quarter-section</dd>
+            </div>
+            <div>
+              <dt>What the law required</dt>
+              <dd>Live on it and farm it for 5 years</dd>
+            </div>
+            <div>
+              <dt>What you left with</dt>
+              <dd>The patent. The land was yours.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+      <div class="horizon" aria-hidden="true">
+        <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M30 76 V34 M30 48 c8-16 8-16 0-28 M30 44 c-8-14-8-14 0-24"/>
+            <path d="M90 76 V28 M90 46 c10-18 10-18 0-32 M90 40 c-9-14-9-14 0-26"/>
+            <path d="M150 76 V40 M150 54 c7-12 7-12 0-22"/>
+            <path d="M210 76 V22 M210 42 c11-18 11-18 0-34 M210 36 c-8-12-8-12 0-22"/>
+            <path d="M270 76 V36 M270 50 c8-14 8-14 0-26"/>
+            <path d="M330 76 V26 M330 44 c10-16 10-16 0-30 M330 38 c-9-12-9-12 0-22"/>
+            <path d="M390 76 V42"/>
+            <path d="M450 76 V24 M450 42 c11-16 11-16 0-30 M450 36 c-8-14-8-14 0-24"/>
+            <path d="M510 76 V34 M510 50 c8-14 8-14 0-26"/>
+            <path d="M570 76 V20 M570 40 c12-18 12-18 0-34 M570 34 c-9-14-9-14 0-26"/>
+            <path d="M630 76 V38 M630 52 c7-12 7-12 0-22"/>
+            <path d="M690 76 V26 M690 44 c10-16 10-16 0-30"/>
+            <path d="M750 76 V32 M750 48 c9-16 9-16 0-28 M750 42 c-8-12-8-12 0-22"/>
+            <path d="M810 76 V22 M810 40 c11-18 11-18 0-32"/>
+            <path d="M870 76 V36 M870 52 c8-14 8-14 0-24"/>
+            <path d="M930 76 V24 M930 42 c10-16 10-16 0-30 M930 36 c-9-12-9-12 0-22"/>
+            <path d="M990 76 V40"/>
+            <path d="M1050 76 V28 M1050 46 c10-16 10-16 0-30"/>
+            <path d="M1110 76 V34 M1110 50 c8-14 8-14 0-26 M1110 44 c-8-12-8-12 0-22"/>
+            <path d="M1170 76 V30"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The Homestead Act of 1862</h2>
+          <p>The offer was simple enough to change a continent. Farm the land for five years, and the land became yours.</p>
+        </div>
+        <div class="story">
+          <figure class="plot">
+            <svg viewBox="0 0 280 280" role="img" aria-labelledby="plot-title plot-desc">
+              <title id="plot-title">A square mile split into four quarters</title>
+              <desc id="plot-desc">One quarter is filled gold and marked 160 acres, the size of a homestead. The full square is 640 acres.</desc>
+              <rect x="8" y="8" width="264" height="264" fill="#F4EFE6" stroke="#2C221E" stroke-width="3"/>
+              <rect x="8" y="8" width="132" height="132" fill="#D4A359"/>
+              <line x1="140" y1="8" x2="140" y2="272" stroke="#2C221E" stroke-width="2"/>
+              <line x1="8" y1="140" x2="272" y2="140" stroke="#2C221E" stroke-width="2"/>
+              <text x="74" y="78" text-anchor="middle" font-family="Libre Baskerville, Palatino, serif" font-size="28" font-weight="700" fill="#2C221E">160</text>
+              <text x="206" y="78" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="#4A3C34">160</text>
+              <text x="74" y="210" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="#4A3C34">160</text>
+              <text x="206" y="210" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="#4A3C34">160</text>
+            </svg>
+            <figcaption>One square mile is 640 acres. A homestead was one quarter of it: 160 acres. Stay five years, and that quarter was yours.</figcaption>
+          </figure>
+          <div class="beats">
+            <article>
+              <h3>Free land, with a catch that mattered</h3>
+              <p>On May 20, 1862, Abraham Lincoln signed the Homestead Act. A citizen, or an immigrant who intended to become one, could claim 160 acres of public land. You had to be 21 or the head of a family, and you could not have fought against the United States.</p>
+              <p>The land itself cost nothing beyond a small filing fee. The price was time. Live on the claim, build a home, and farm it for five years. Then the government issued a patent, and the acres were yours. Some settlers paid $1.25 an acre after six months instead of waiting. The people this museum should remember are the ones who finished the five years.</p>
+            </article>
+            <article>
+              <h3>Families, immigrants, and Exodusters</h3>
+              <p>The Act pulled a migration, not a gold rush. Families left the East. Germans, Scandinavians, and Mennonites crossed the Atlantic, and Mennonite farmers carried Turkey Red wheat, the hard winter grain that could survive a plains year. Black southerners, called Exodusters, left violence and the collapse of Reconstruction and founded towns such as Nicodemus, Kansas.</p>
+              <p>Single women could file claims in their own names. The “Women of the West” are not a rival exhibit. Thousands of them were homesteaders.</p>
+            </article>
+            <article>
+              <h3>From the Great American Desert to the breadbasket</h3>
+              <p>Mapmakers had called these plains the Great American Desert since Stephen H. Long’s expedition in 1820. Railroad posters promised rain and easy harvests. The truth was harder, and the result was bigger. Homesteaders put down schools, churches, and county seats, and they turned grassland into the wheat country that fed an industrial nation.</p>
+              <p>Miners packed out. Cattle herds moved on. The farm town was still there in the spring.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardships">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What we overcame</h2>
+          <p>The claim was not a gift. Open a hardship. This is the part of the story that makes staying impressive.</p>
+        </div>
+        <div class="hardships">
+          <details class="hardship" open>
+            <summary>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11 L12 4 L21 11"/>
+                <path d="M6 10.5 V19 H18 V10.5"/>
+                <path d="M4 19 H20"/>
+                <path d="M10 19 V14 H14 V19"/>
+              </svg>
+              <h3>Lack of wood</h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="hardship-body">
+              <p>The plains grew grass, not forests. Hauling lumber cost more than most families had, so they cut the sod into bricks and stacked houses out of dirt and roots. A soddy was cool in summer, leaked in the rain, and sometimes had grass still growing on the roof. With no timber for a fire, they cooked and heated with dried buffalo chips. The house and the fuel both came out of the ground they were trying to farm.</p>
+            </div>
+          </details>
+          <details class="hardship">
+            <summary>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 3 V6"/>
+                <path d="M8 8 L12 14 L16 8"/>
+                <path d="M6 13 H18"/>
+                <path d="M5 17 H19"/>
+                <path d="M8 21 H16"/>
+                <path d="M13 6 L16 3"/>
+              </svg>
+              <h3>Extreme weather</h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="hardship-body">
+              <p>A blizzard could bury the claim and the livestock with it. A drought could erase a year. Prairie fires outran a wagon. In 1874 the Rocky Mountain locust arrived in clouds thick enough to darken the sky. The swarms ate crops, gardens, and anything left in the open, down to the leather on a harness. Families who had already survived the soddy watched the harvest disappear in an afternoon.</p>
+            </div>
+          </details>
+          <details class="hardship">
+            <summary>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <circle cx="6" cy="8" r="2"/>
+                <path d="M4 20 V16 C4 13.5 8 13.5 8 16 V20"/>
+                <path d="M11 16 H22"/>
+                <path d="M14 16 V13"/>
+                <path d="M18 16 V12"/>
+                <circle cx="20.5" cy="8" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <h3>Isolation and debt</h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="hardship-body">
+              <p>The next neighbor might be miles of grass away. Letters were the company. Getting wheat to a buyer meant the railroad, and the railroad set the rate. Crop prices fell while shipping costs stayed high, so a family could do everything the law asked and still sink into debt. Loneliness and the ledger drove people off claims that the weather had spared.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="record" class="record" aria-label="Successes and failures">
+      <article class="record-win">
+        <h2>What worked</h2>
+        <p class="intro">They did not wait for the plains to become easy. They changed the tools, and then they fed the country.</p>
+        <dl class="ledger">
+          <div>
+            <dt>John Deere’s steel plow</dt>
+            <dd>Cast-iron plows gummed up in prairie sod. Deere’s polished steel plow, made from 1837 on, scoured itself clean and broke the ground the Act would later give away.</dd>
+          </div>
+          <div>
+            <dt>Joseph Glidden’s barbed wire</dt>
+            <dd>Patented in 1874, it fenced a crop without the wood the plains did not have. It kept range cattle out of the corn and ended the open range.</dd>
+          </div>
+          <div>
+            <dt>Windmills and dry farming</dt>
+            <dd>Windmills lifted water from deep wells where creeks failed. Dry-farming methods held moisture in the soil, and Turkey Red wheat survived winters that killed softer grain. Those fields supplied a growing industrial nation.</dd>
+          </div>
+        </dl>
+      </article>
+      <article class="record-loss">
+        <h2>What failed</h2>
+        <p class="intro">The museum should say this out loud. Staying was the achievement, because most people did not.</p>
+        <dl class="ledger">
+          <div>
+            <dt>About 60 percent left early</dt>
+            <dd>Roughly six in ten homesteaders did not last the five years. Hail, debt, sickness, loneliness, or one burned season sent them back east or into town. The communities that remain were built by the minority who stayed.</dd>
+          </div>
+          <div>
+            <dt>The soil remembered</dt>
+            <dd>Plowing under native grasses uncovered dirt that roots had held for centuries. Decades later, drought and wind turned that broken ground into the Dust Bowl. The same people who fed the nation also taught it what over-farming costs.</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="pitch" aria-labelledby="pitch-title">
+      <div class="pitch-intro">
+        <div class="wrap section-head">
+          <h2 id="pitch-title">Why the main hall is ours</h2>
+          <p>Every group in this museum matters. Only one of them is the reason the West became a place people stayed, and a place the rest of the country could eat from.</p>
+        </div>
+      </div>
+
+      <article class="case">
+        <div class="case-grid">
+          <h3>Miners left ghost towns. We left counties.</h3>
+          <div>
+            <p>Miners tore into hills for a vein that would give out. When the ore faded they moved on, and they left hydraulic scars and empty streets behind them. A boom town is a short story.</p>
+            <p>Farmers stayed through the failed years. The school, the church, the grain elevator, and the county seat are still on the map because someone planted the next season. Quick gold is a display case. A town that outlived its founders is the exhibit.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-grid">
+          <h3>Cowboys rode the range. We closed it.</h3>
+          <div>
+            <p>The open-range cowboy is a few decades of work, driving someone else’s cattle across unfenced grass. It is a famous picture. It is not a civilization.</p>
+            <p>Homesteaders ended that era. Glidden’s wire turned open range into fields. The killing winter of 1886–87 showed that grass and a drive to the railhead were not a plan. The people who fenced, planted, and filed the patent decided what the land became.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-grid">
+          <h3>Nobody else ate without a harvest.</h3>
+          <div>
+            <p>Railroads, merchants, and mill towns mattered, and none of them lasted without food and a settlement that was still there in December. Chinese workers laid much of the track that hauled the wheat, and many farmed in California. The plains towns with a school bell and a grain elevator were homesteader towns.</p>
+            <p>Plains nations lived on this land long before 1862, and their history stands in this museum on its own. Women were not a side room: unmarried women filed claims themselves and held families on the land. After the Act, the permanent West — the farms that fed the country and the communities that did not pack up when the gold was gone — was built by homesteaders.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Test your knowledge</h2>
+          <p>Two questions from the presentation. Click an answer and the result shows immediately.</p>
+        </div>
+        <div class="quiz-list">
+          <article class="question" data-answer="b" data-explain="The Homestead Act let settlers claim 160 acres, a quarter of a square-mile section. Live on the land and farm it for five years, and the patent made it theirs.">
+            <h3>Under the Homestead Act of 1862, how many acres of land were settlers given, and how long did they have to farm it to keep it?</h3>
+            <div class="choices">
+              <button type="button" data-choice="a">80 acres, farmed for 3 years</button>
+              <button type="button" data-choice="b">160 acres, farmed for 5 years</button>
+              <button type="button" data-choice="c">320 acres, farmed for 7 years</button>
+              <button type="button" data-choice="d">640 acres, if they built a railroad stop</button>
+            </div>
+            <p class="explain" hidden></p>
+            <button type="button" class="again" hidden>Ask again</button>
+          </article>
+
+          <article class="question" data-answer="c" data-explain="Joseph Glidden’s barbed wire, patented in 1874, fenced crops on treeless plains. That wire kept cattle out of the fields and ended the cowboys’ open range.">
+            <h3>Which invention by Joseph Glidden helped farmers protect their crops and ultimately ended the Cowboys’ “Open Range” era?</h3>
+            <div class="choices">
+              <button type="button" data-choice="a">The steel plow</button>
+              <button type="button" data-choice="b">The mechanical reaper</button>
+              <button type="button" data-choice="c">Barbed wire</button>
+              <button type="button" data-choice="d">The windmill</button>
+            </div>
+            <p class="explain" hidden></p>
+            <button type="button" class="again" hidden>Ask again</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Group 3, Homesteaders and Farmers. A pitch for the main exhibit of the Museum of the Far West.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var progress = document.getElementById("progress");
+      var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+      var sections = links.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+      }).filter(Boolean);
+
+      function onScroll() {
+        var root = document.documentElement;
+        var max = root.scrollHeight - window.innerHeight;
+        progress.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) {
+              var on = link.getAttribute("href") === "#" + entry.target.id;
+              if (on) link.setAttribute("aria-current", "true");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+        sections.forEach(function (section) { spy.observe(section); });
+      }
+
+      document.querySelectorAll(".hardship").forEach(function (item) {
+        item.addEventListener("toggle", function () {
+          if (!item.open) return;
+          document.querySelectorAll(".hardship").forEach(function (other) {
+            if (other !== item) other.open = false;
+          });
+        });
+      });
+
+      document.querySelectorAll(".question").forEach(function (card) {
+        var choices = card.querySelectorAll(".choices button");
+        var explain = card.querySelector(".explain");
+        var again = card.querySelector(".again");
+        var answer = card.getAttribute("data-answer");
+
+        choices.forEach(function (button) {
+          button.addEventListener("click", function () {
+            var correct = button.getAttribute("data-choice") === answer;
+            choices.forEach(function (choice) {
+              choice.disabled = true;
+              var mark = document.createElement("span");
+              mark.className = "mark";
+              if (choice.getAttribute("data-choice") === answer) {
+                choice.classList.add("is-correct");
+                mark.textContent = "Correct";
+                choice.appendChild(mark);
+              } else if (choice === button) {
+                choice.classList.add("is-wrong");
+                mark.textContent = "Not this one";
+                choice.appendChild(mark);
+              }
+            });
+            explain.hidden = false;
+            explain.setAttribute("data-state", correct ? "right" : "wrong");
+            explain.textContent = (correct ? "Right. " : "Not quite. ") + card.getAttribute("data-explain");
+            again.hidden = false;
+          });
+        });
+
+        again.addEventListener("click", function () {
+          choices.forEach(function (choice) {
+            choice.disabled = false;
+            choice.classList.remove("is-correct", "is-wrong");
+            choice.querySelectorAll(".mark").forEach(function (mark) { mark.remove(); });
+          });
+          explain.hidden = true;
+          explain.textContent = "";
+          again.hidden = true;
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

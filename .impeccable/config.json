@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:35:10.023Z",
+        "reason": "User specified parchment background #F4EFE6 in the presentation brief"
+      }
+    ]
+  }
+}
