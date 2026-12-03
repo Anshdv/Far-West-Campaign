@@ -309,7 +309,38 @@
       margin-bottom: 0.55rem;
     }
 
-    .beats article p + p { margin-top: 0.75rem; }
+    .points {
+      margin: 0.4rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      max-width: 62ch;
+    }
+
+    .points li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--ink-soft);
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 0.42rem;
+      height: 0.42rem;
+      background: var(--wheat-deep);
+    }
+
+    .record-loss .points li,
+    .case:nth-child(even) .points li { color: var(--parchment); }
+
+    .record-loss .points li::before,
+    .case:nth-child(even) .points li::before { background: var(--wheat); }
 
     .hardships { display: grid; }
 
@@ -397,24 +428,17 @@
       margin-bottom: 0.75rem;
     }
 
-    .record .intro {
-      margin-bottom: 1.75rem;
-      max-width: 42ch;
-    }
+    .record > .points { margin-bottom: 1.6rem; }
 
     .record-win {
       background: var(--parchment);
       color: var(--ink);
     }
 
-    .record-win .intro { color: var(--ink-soft); }
-
     .record-loss {
       background: var(--soil);
       color: var(--parchment);
     }
-
-    .record-loss .intro { color: var(--parchment); }
 
     .ledger { margin: 0; display: grid; gap: 1.35rem; }
 
@@ -426,12 +450,9 @@
       font-size: 1.25rem;
     }
 
-    .ledger dd {
-      margin: 0;
-      max-width: 48ch;
-    }
+    .ledger dd { margin: 0; max-width: 52ch; }
 
-    .record-win dd { color: var(--ink-soft); }
+    .ledger .points { margin-top: 0.35rem; }
 
     .case { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
 
@@ -454,15 +475,7 @@
       font-size: clamp(2rem, 4vw, 3.1rem);
     }
 
-    .case p {
-      font-size: 1.15rem;
-      max-width: 58ch;
-    }
-
-    .case:nth-child(odd) p { color: var(--ink-soft); }
-    .case:nth-child(even) p { color: var(--parchment); }
-
-    .case p + p { margin-top: 0.9rem; }
+    .case .points { max-width: 58ch; }
 
     #hardships {
       background: var(--parchment-deep);
@@ -685,7 +698,10 @@
       <div class="wrap">
         <div class="section-head">
           <h2>The Homestead Act of 1862</h2>
-          <p>The offer was simple enough to change a continent. Farm the land for five years, and the land became yours.</p>
+          <ul class="points">
+            <li>Farm the land for five years, and the land became yours.</li>
+            <li>That trade, time for acres, is what changed the West.</li>
+          </ul>
         </div>
         <div class="story">
           <figure class="plot">
@@ -701,23 +717,49 @@
               <text x="74" y="210" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="#4A3C34">160</text>
               <text x="206" y="210" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="13" fill="#4A3C34">160</text>
             </svg>
-            <figcaption>One square mile is 640 acres. A homestead was one quarter of it: 160 acres. Stay five years, and that quarter was yours.</figcaption>
+            <figcaption>
+              <ul class="points">
+                <li>One square mile is 640 acres.</li>
+                <li>A homestead was one quarter: 160 acres.</li>
+                <li>Stay five years, and that quarter was yours.</li>
+              </ul>
+            </figcaption>
           </figure>
           <div class="beats">
             <article>
               <h3>Free land, with a catch that mattered</h3>
-              <p>On May 20, 1862, Abraham Lincoln signed the Homestead Act. A citizen, or an immigrant who intended to become one, could claim 160 acres of public land. You had to be 21 or the head of a family, and you could not have fought against the United States.</p>
-              <p>The land itself cost nothing beyond a small filing fee. The price was time. Live on the claim, build a home, and farm it for five years. Then the government issued a patent, and the acres were yours. Some settlers paid $1.25 an acre after six months instead of waiting. The people this museum should remember are the ones who finished the five years.</p>
+              <ul class="points">
+                <li>May 20, 1862: Lincoln signs the Homestead Act.</li>
+                <li>160 acres for a citizen, or an immigrant who meant to become one.</li>
+                <li>You had to be 21, or the head of a family.</li>
+                <li>You could not have fought against the United States.</li>
+                <li>The land was free except for a small filing fee.</li>
+                <li>Live on it, build a home, and farm it for 5 years. Then the patent is yours.</li>
+                <li>Some paid $1.25 an acre after six months instead of waiting.</li>
+                <li>Remember the people who finished the five years.</li>
+              </ul>
             </article>
             <article>
               <h3>Families, immigrants, and Exodusters</h3>
-              <p>The Act pulled a migration, not a gold rush. Families left the East. Germans, Scandinavians, and Mennonites crossed the Atlantic, and Mennonite farmers carried Turkey Red wheat, the hard winter grain that could survive a plains year. Black southerners, called Exodusters, left violence and the collapse of Reconstruction and founded towns such as Nicodemus, Kansas.</p>
-              <p>Single women could file claims in their own names. The “Women of the West” are not a rival exhibit. Thousands of them were homesteaders.</p>
+              <ul class="points">
+                <li>This was a migration of families, not a gold rush.</li>
+                <li>Families came west from the East.</li>
+                <li>Germans, Scandinavians, and Mennonites crossed the Atlantic.</li>
+                <li>Mennonites brought Turkey Red wheat, a hard winter grain.</li>
+                <li>Exodusters, Black southerners leaving violence and failed Reconstruction, founded towns such as Nicodemus, Kansas.</li>
+                <li>Single women could file claims in their own names.</li>
+                <li>Women of the West were often the homesteaders, not a separate exhibit.</li>
+              </ul>
             </article>
             <article>
               <h3>From the Great American Desert to the breadbasket</h3>
-              <p>Mapmakers had called these plains the Great American Desert since Stephen H. Long’s expedition in 1820. Railroad posters promised rain and easy harvests. The truth was harder, and the result was bigger. Homesteaders put down schools, churches, and county seats, and they turned grassland into the wheat country that fed an industrial nation.</p>
-              <p>Miners packed out. Cattle herds moved on. The farm town was still there in the spring.</p>
+              <ul class="points">
+                <li>Since Stephen H. Long’s 1820 expedition, maps called the plains the Great American Desert.</li>
+                <li>Railroad posters promised rain and easy harvests. The work was harder than the ads.</li>
+                <li>Homesteaders built schools, churches, and county seats.</li>
+                <li>They turned grassland into the wheat country that fed an industrial nation.</li>
+                <li>Miners packed out. Cattle moved on. The farm town was still there in the spring.</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -728,7 +770,10 @@
       <div class="wrap">
         <div class="section-head">
           <h2>What we overcame</h2>
-          <p>The claim was not a gift. Open a hardship. This is the part of the story that makes staying impressive.</p>
+          <ul class="points">
+            <li>The claim was not a gift.</li>
+            <li>Open a hardship. Staying is what makes the story impressive.</li>
+          </ul>
         </div>
         <div class="hardships">
           <details class="hardship" open>
@@ -743,7 +788,13 @@
               <span class="plus" aria-hidden="true"></span>
             </summary>
             <div class="hardship-body">
-              <p>The plains grew grass, not forests. Hauling lumber cost more than most families had, so they cut the sod into bricks and stacked houses out of dirt and roots. A soddy was cool in summer, leaked in the rain, and sometimes had grass still growing on the roof. With no timber for a fire, they cooked and heated with dried buffalo chips. The house and the fuel both came out of the ground they were trying to farm.</p>
+              <ul class="points">
+                <li>The plains grew grass, not forests.</li>
+                <li>Lumber cost more than most families could pay.</li>
+                <li>They cut sod into bricks and built soddies from dirt and roots.</li>
+                <li>Roofs leaked. Grass sometimes kept growing on them.</li>
+                <li>With no timber, they burned dried buffalo chips for heat and cooking.</li>
+              </ul>
             </div>
           </details>
           <details class="hardship">
@@ -760,7 +811,13 @@
               <span class="plus" aria-hidden="true"></span>
             </summary>
             <div class="hardship-body">
-              <p>A blizzard could bury the claim and the livestock with it. A drought could erase a year. Prairie fires outran a wagon. In 1874 the Rocky Mountain locust arrived in clouds thick enough to darken the sky. The swarms ate crops, gardens, and anything left in the open, down to the leather on a harness. Families who had already survived the soddy watched the harvest disappear in an afternoon.</p>
+              <ul class="points">
+                <li>Blizzards buried claims and livestock.</li>
+                <li>Drought could erase a whole year.</li>
+                <li>Prairie fires outran a wagon.</li>
+                <li>In 1874, Rocky Mountain locusts darkened the sky.</li>
+                <li>Swarms ate crops, gardens, and even the leather on a harness.</li>
+              </ul>
             </div>
           </details>
           <details class="hardship">
@@ -777,7 +834,13 @@
               <span class="plus" aria-hidden="true"></span>
             </summary>
             <div class="hardship-body">
-              <p>The next neighbor might be miles of grass away. Letters were the company. Getting wheat to a buyer meant the railroad, and the railroad set the rate. Crop prices fell while shipping costs stayed high, so a family could do everything the law asked and still sink into debt. Loneliness and the ledger drove people off claims that the weather had spared.</p>
+              <ul class="points">
+                <li>The next neighbor could be miles away.</li>
+                <li>Letters were the company.</li>
+                <li>Railroads set high rates to ship the wheat.</li>
+                <li>Crop prices kept falling while shipping stayed expensive.</li>
+                <li>A family could meet the law and still sink into debt.</li>
+              </ul>
             </div>
           </details>
         </div>
@@ -787,33 +850,68 @@
     <section id="record" class="record" aria-label="Successes and failures">
       <article class="record-win">
         <h2>What worked</h2>
-        <p class="intro">They did not wait for the plains to become easy. They changed the tools, and then they fed the country.</p>
+        <ul class="points">
+          <li>They changed the tools, then they fed the country.</li>
+        </ul>
         <dl class="ledger">
           <div>
             <dt>John Deere’s steel plow</dt>
-            <dd>Cast-iron plows gummed up in prairie sod. Deere’s polished steel plow, made from 1837 on, scoured itself clean and broke the ground the Act would later give away.</dd>
+            <dd>
+              <ul class="points">
+                <li>Cast-iron plows clogged in prairie sod.</li>
+                <li>Deere’s steel plow, from 1837, scoured itself clean.</li>
+                <li>It broke the ground the Homestead Act later gave away.</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>Joseph Glidden’s barbed wire</dt>
-            <dd>Patented in 1874, it fenced a crop without the wood the plains did not have. It kept range cattle out of the corn and ended the open range.</dd>
+            <dd>
+              <ul class="points">
+                <li>Patented in 1874.</li>
+                <li>Fenced crops without scarce wood.</li>
+                <li>Kept cattle out of the corn and ended the open range.</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>Windmills and dry farming</dt>
-            <dd>Windmills lifted water from deep wells where creeks failed. Dry-farming methods held moisture in the soil, and Turkey Red wheat survived winters that killed softer grain. Those fields supplied a growing industrial nation.</dd>
+            <dd>
+              <ul class="points">
+                <li>Windmills pumped water where creeks failed.</li>
+                <li>Dry farming held moisture in the soil.</li>
+                <li>Turkey Red wheat survived plains winters.</li>
+                <li>Those fields fed a growing industrial nation.</li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </article>
       <article class="record-loss">
         <h2>What failed</h2>
-        <p class="intro">The museum should say this out loud. Staying was the achievement, because most people did not.</p>
+        <ul class="points">
+          <li>Staying was the achievement, because most people did not.</li>
+        </ul>
         <dl class="ledger">
           <div>
             <dt>About 60 percent left early</dt>
-            <dd>Roughly six in ten homesteaders did not last the five years. Hail, debt, sickness, loneliness, or one burned season sent them back east or into town. The communities that remain were built by the minority who stayed.</dd>
+            <dd>
+              <ul class="points">
+                <li>About 60% did not last the five years.</li>
+                <li>Hail, debt, sickness, loneliness, or one bad season drove them off.</li>
+                <li>The towns that remain were built by the minority who stayed.</li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>The soil remembered</dt>
-            <dd>Plowing under native grasses uncovered dirt that roots had held for centuries. Decades later, drought and wind turned that broken ground into the Dust Bowl. The same people who fed the nation also taught it what over-farming costs.</dd>
+            <dd>
+              <ul class="points">
+                <li>Plowing under native grasses uncovered soil that roots had held for centuries.</li>
+                <li>Decades later, drought and wind turned that ground into the Dust Bowl.</li>
+                <li>The same people who fed the nation showed what over-farming costs.</li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </article>
@@ -823,7 +921,10 @@
       <div class="pitch-intro">
         <div class="wrap section-head">
           <h2 id="pitch-title">Why the main hall is ours</h2>
-          <p>Every group in this museum matters. Only one of them is the reason the West became a place people stayed, and a place the rest of the country could eat from.</p>
+          <ul class="points">
+            <li>Every group in this museum matters.</li>
+            <li>Only homesteaders made the West a place people stayed, and a place the country could eat from.</li>
+          </ul>
         </div>
       </div>
 
@@ -831,8 +932,13 @@
         <div class="case-grid">
           <h3>Miners left ghost towns. We left counties.</h3>
           <div>
-            <p>Miners tore into hills for a vein that would give out. When the ore faded they moved on, and they left hydraulic scars and empty streets behind them. A boom town is a short story.</p>
-            <p>Farmers stayed through the failed years. The school, the church, the grain elevator, and the county seat are still on the map because someone planted the next season. Quick gold is a display case. A town that outlived its founders is the exhibit.</p>
+            <ul class="points">
+              <li>Miners tore into hills for a vein that would give out.</li>
+              <li>When the ore faded, they left scars and ghost towns.</li>
+              <li>A boom town is a short story.</li>
+              <li>Farmers stayed and planted the next season.</li>
+              <li>Schools, churches, grain elevators, and county seats are still on the map.</li>
+            </ul>
           </div>
         </div>
       </article>
@@ -841,8 +947,13 @@
         <div class="case-grid">
           <h3>Cowboys rode the range. We closed it.</h3>
           <div>
-            <p>The open-range cowboy is a few decades of work, driving someone else’s cattle across unfenced grass. It is a famous picture. It is not a civilization.</p>
-            <p>Homesteaders ended that era. Glidden’s wire turned open range into fields. The killing winter of 1886–87 showed that grass and a drive to the railhead were not a plan. The people who fenced, planted, and filed the patent decided what the land became.</p>
+            <ul class="points">
+              <li>Open-range cowboys drove someone else’s cattle for a few decades.</li>
+              <li>A famous picture, not a lasting settlement.</li>
+              <li>Glidden’s wire turned open range into fields.</li>
+              <li>The killing winter of 1886–87 showed grass alone was not a plan.</li>
+              <li>The people who fenced, planted, and filed the patent decided the land.</li>
+            </ul>
           </div>
         </div>
       </article>
@@ -851,8 +962,14 @@
         <div class="case-grid">
           <h3>Nobody else ate without a harvest.</h3>
           <div>
-            <p>Railroads, merchants, and mill towns mattered, and none of them lasted without food and a settlement that was still there in December. Chinese workers laid much of the track that hauled the wheat, and many farmed in California. The plains towns with a school bell and a grain elevator were homesteader towns.</p>
-            <p>Plains nations lived on this land long before 1862, and their history stands in this museum on its own. Women were not a side room: unmarried women filed claims themselves and held families on the land. After the Act, the permanent West — the farms that fed the country and the communities that did not pack up when the gold was gone — was built by homesteaders.</p>
+            <ul class="points">
+              <li>Railroads and mill towns needed food, and a town still there in December.</li>
+              <li>Chinese workers laid much of the track that hauled the wheat, and many farmed in California.</li>
+              <li>Plains towns with a school bell and a grain elevator were homesteader towns.</li>
+              <li>Plains nations lived here long before 1862. Their history stands on its own.</li>
+              <li>Unmarried women filed claims and held families on the land.</li>
+              <li>After 1862, the permanent West was built by homesteaders.</li>
+            </ul>
           </div>
         </div>
       </article>
@@ -862,7 +979,10 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Test your knowledge</h2>
-          <p>Two questions from the presentation. Click an answer and the result shows immediately.</p>
+          <ul class="points">
+            <li>Two questions from the presentation.</li>
+            <li>Click an answer. The result shows immediately.</li>
+          </ul>
         </div>
         <div class="quiz-list">
           <article class="question" data-answer="b" data-explain="The Homestead Act let settlers claim 160 acres, a quarter of a square-mile section. Live on the land and farm it for five years, and the patent made it theirs.">
